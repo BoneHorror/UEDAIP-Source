@@ -894,6 +894,7 @@ wait 500
 
 attack_do
 attack_clear
+call release_attack
 :defender_loop_hard
 wait 3500
 
