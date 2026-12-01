@@ -393,9 +393,7 @@ attack_clear
 stop
 
 :simple_targeting
-unstart_campaign
 attack_prepare
-start_campaign
 return
 
 :templar_ensure
