@@ -22,7 +22,6 @@ build 1 armory 80
 build 1 engineering_bay 80
 build 2 missile_turret 80
 build 1 bunker 80
-max_force 400
 define_max 14 marine
 define_max 6 firebat
 define_max 8 wraith
@@ -36,9 +35,21 @@ check_transports
 #block UED unit training
 unit_avail 13 Set Disabled heavy_marine block1
 define_max 255 heavy_marine
-#
-wait 4800
+wait 250
 
+upgrade_jump 13 Exactly_Call 74 7 hard_setup
+:init_loop
+wait 50
+
+enemyowns_jump nexus continue_script
+goto init_loop
+
+:continue_script
+upgrade_jump 13 Exactly 74 7 h_skip1
+wait 2025
+
+:h_skip1
+max_force 400
 defensebuild_gg 1 vulture
 defenseuse_gg 1 vulture
 defensebuild_gg 1 goliath
@@ -241,3 +252,10 @@ attack_do
 attack_clear
 return
 
+:hard_setup
+max_force 100
+guard goliath Loc.9 1 1 100
+guard wraith Loc.42 1 1 100
+defenseuse_gg 1 firebat
+train 3 goliath
+return

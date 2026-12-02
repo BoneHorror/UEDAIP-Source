@@ -114,7 +114,9 @@ wait 500
 attack_do
 attack_clear
 tech stim_packs 30
+upgrade_jump 13 Exactly 74 7 hard_setup
 build 1 comsat_station 80
+:hs_return
 upgrade 1 t_infantry_armor 30
 upgrade 1 firebat_range 30
 tech cloaking_field 30
@@ -330,6 +332,31 @@ attack_do
 attack_clear
 goto block1
 
+:hard_setup
+define_max 1 nuclear_missile
+build 1 nuclear_silo 80
+nuke_rate 9
+defensebuild_gg 1 ghost
+defenseuse_gg 1 ghost
+defensebuild_ag 1 ghost
+defenseuse_ag 1 ghost
+defensebuild_ag 1 wraith
+defenseuse_ag 1 wraith
+goto hs_return
+
+
+:hard_setup_method
+upgrade 1 overclocking 30
+upgrade 1 adv_mechanics 30
+defensebuild_ag 1 ghost
+defenseuse_ag 1 ghost
+defensebuild_gg 1 wraith
+defenseuse_gg 1 wraith
+defensebuild_ag 1 wraith
+defenseuse_ag 1 wraith
+goto hs_m_return
+
+
 :h_add1
 attack_add 3 ghost
 return
@@ -409,6 +436,8 @@ train 7 vulture
 tech lockdown 30
 tech stim_packs 30
 upgrade 1 t_infantry_weapon 30
+upgrade_jump 13 Exactly 74 7 hard_setup_method
+:hs_m_return
 wait 1375
 
 train 2 wraith
