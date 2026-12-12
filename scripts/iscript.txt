@@ -17218,25 +17218,25 @@ SeekerSporesOverlayInit:
 
 # ----------------------------------------------------------------------------- #
 # This header is used by images.dat entries:
-# 419 Unknown419 (thingy\plasma.grp) Hunter Killer HK Iscript
+# 419 Unknown419 (thingy\plasma.grp) Hunter Killer HK Iscript / hhydralisk iscript
 .headerstart
 IsId           	271
 Type           	26
-Init           	AcidSprayInit
-Death          	AcidSprayDeath
-GndAttkInit    	AcidSprayGndAttkInit
-AirAttkInit    	AcidSprayGndAttkInit
+Init           	HunterKillerInit
+Death          	HunterKillerDeath
+GndAttkInit    	HunterKillerGndAttkInit
+AirAttkInit    	HunterKillerGndAttkInit
 Unused1        	[NONE]
-GndAttkRpt     	AcidSprayGndAttkRpt
-AirAttkRpt     	AcidSprayGndAttkRpt
-CastSpell      	AcidSprayCastSpell
-GndAttkToIdle  	AcidSprayGndAttkToIdle
-AirAttkToIdle  	AcidSprayGndAttkToIdle
+GndAttkRpt     	HunterKillerGndAttkRpt
+AirAttkRpt     	HunterKillerGndAttkRpt
+CastSpell      	HunterKillerCastSpell
+GndAttkToIdle  	HunterKillerGndAttkToIdle
+AirAttkToIdle  	HunterKillerGndAttkToIdle
 Unused2        	[NONE]
-Walking        	AcidSprayWalking
-WalkingToIdle  	AcidSprayWalkingToIdle
+Walking        	HunterKillerWalking
+WalkingToIdle  	HunterKillerWalkingToIdle
 SpecialState1  	[NONE]
-SpecialState2  	AcidSpraySpecialState2
+SpecialState2  	HunterKillerSpecialState2
 AlmostBuilt    	[NONE]
 Built          	[NONE]
 Landing        	[NONE]
@@ -17247,23 +17247,23 @@ WarpIn         	[NONE]
 Unused3        	[NONE]
 StarEditInit   	[NONE]
 Disable        	[NONE]
-Burrow         	AcidSprayBurrow
-UnBurrow       	AcidSprayUnBurrow
+Burrow         	HunterKillerBurrow
+UnBurrow       	HunterKillerUnBurrow
 Enable         	[NONE]
 .headerend
 # ----------------------------------------------------------------------------- #
 
-AcidSprayInit:
+HunterKillerInit:
 	imgul          	30 0 0	# HydraliskShad (zerg\zhyShad.grp)
-AcidSprayWalkingToIdle:
+HunterKillerWalkingToIdle:
 	playfram       	0x55	# frame set 5
-AcidSprayLocal02:
+HunterKillerLocal02:
 	waitrand       	63 75
-	randcondjmp    	25 AcidSprayLocal00
-	randcondjmp    	128 AcidSprayLocal01
-	goto           	AcidSprayLocal02
+	randcondjmp    	25 HunterKillerLocal00
+	randcondjmp    	128 HunterKillerLocal01
+	goto           	HunterKillerLocal02
 
-AcidSprayLocal00:
+HunterKillerLocal00:
 	playfram       	0x00	# frame set 0
 	wait           	1
 	playfram       	0x11	# frame set 1
@@ -17278,10 +17278,10 @@ AcidSprayLocal00:
 	wait           	1
 	playfram       	0x00	# frame set 0
 	wait           	1
-	goto           	AcidSprayWalkingToIdle
+	goto           	HunterKillerWalkingToIdle
 
-AcidSprayLocal01:
-	randcondjmp    	128 AcidSprayLocal03
+HunterKillerLocal01:
+	randcondjmp    	128 HunterKillerLocal03
 	playfram       	0x66	# frame set 6
 	wait           	1
 	turnccwise     	1
@@ -17300,9 +17300,9 @@ AcidSprayLocal01:
 	playfram       	0xbb	# frame set 11
 	wait           	1
 	turnccwise     	1
-	goto           	AcidSprayWalkingToIdle
+	goto           	HunterKillerWalkingToIdle
 
-AcidSprayLocal03:
+HunterKillerLocal03:
 	playfram       	0x66	# frame set 6
 	wait           	1
 	turncwise      	1
@@ -17321,9 +17321,9 @@ AcidSprayLocal03:
 	playfram       	0xbb	# frame set 11
 	wait           	1
 	turncwise      	1
-	goto           	AcidSprayWalkingToIdle
+	goto           	HunterKillerWalkingToIdle
 
-AcidSprayDeath:
+HunterKillerDeath:
 	playsnd        	867	# Zerg\Hydra\ZHyDth00.WAV
 	setfldirect    	0
 	playfram       	0xcc	# frame set 12
@@ -17346,7 +17346,7 @@ AcidSprayDeath:
 	wait           	1
 	end            	
 
-AcidSprayGndAttkInit:
+HunterKillerGndAttkInit:
 	playfram       	0x00	# frame set 0
 	wait           	1
 	nobrkcodestart 	
@@ -17356,12 +17356,13 @@ AcidSprayGndAttkInit:
 	wait           	1
 	playfram       	0x33	# frame set 3
 	wait           	1
-AcidSprayGndAttkRpt:
+HunterKillerGndAttkRpt:
 	wait           	1
 	playfram       	0x44	# frame set 4
 	playsnd        	64	# Bullet\SpoogHit.wav
 	sproluselo     	332 0	# NeedleSpines (thingy\spooge.grp)
 	attack         	
+	if upgrade(player, 63) > 0 goto UpgradedHKAtk
 	wait           	5
 	attack         	
 	wait           	5
@@ -17377,16 +17378,34 @@ AcidSprayGndAttkRpt:
 	nobrkcodeend   	
 	gotorepeatattk 	
 	ignorerest     	
-AcidSprayGndAttkToIdle:
+HunterKillerGndAttkToIdle:
 	playfram       	0x22	# frame set 2
 	wait           	1
 	playfram       	0x11	# frame set 1
 	wait           	1
 	playfram       	0x00	# frame set 0
 	wait           	1
-	goto           	AcidSprayWalkingToIdle
+	goto           	HunterKillerWalkingToIdle
 
-AcidSprayCastSpell:
+UpgradedHKAtk:
+	wait           	3
+	attack         	
+	wait           	3
+	playsnd        	110	# Bullet\zdeAtt00.wav
+	attack         	
+	wait           	3
+	attack         	
+	wait           	3
+	attack         	
+	wait           	3
+	playfram       	0x33	# frame set 3
+	wait           	1
+	nobrkcodeend   	
+	gotorepeatattk 	
+	ignorerest
+	goto HunterKillerGndAttkToIdle
+
+HunterKillerCastSpell:
 	playfram       	0x22	# frame set 2
 	nobrkcodestart 	
 	wait           	1
@@ -17396,9 +17415,9 @@ AcidSprayCastSpell:
 	nobrkcodeend   	
 	gotorepeatattk 	
 	sigorder       	2
-	goto           	AcidSprayGndAttkToIdle
+	goto           	HunterKillerGndAttkToIdle
 
-AcidSprayWalking:
+HunterKillerWalking:
 	move           	2
 	wait           	1
 	playfram       	0x66	# frame set 6
@@ -17420,17 +17439,17 @@ AcidSprayWalking:
 	move           	2
 	wait           	1
 	playfram       	0x55	# frame set 5
-	goto           	AcidSprayWalking
+	goto           	HunterKillerWalking
 
-AcidSpraySpecialState2:
+HunterKillerSpecialState2:
 	playfram       	0x118	# frame set 16
-	goto           	AcidSprayLocal04
+	goto           	HunterKillerLocal04
 
-AcidSprayLocal04:
+HunterKillerLocal04:
 	wait           	125
-	goto           	AcidSprayLocal04
+	goto           	HunterKillerLocal04
 
-AcidSprayBurrow:
+HunterKillerBurrow:
 	imgol          	423 0 0	# Unknown423 (thingy\bDust.grp)
 	playfram       	0xd4	# frame set 12
 	wait           	1
@@ -17443,9 +17462,9 @@ AcidSprayBurrow:
 	playfram       	0x118	# frame set 16
 	wait           	1
 	sigorder       	4
-	goto           	AcidSprayLocal04
+	goto           	HunterKillerLocal04
 
-AcidSprayUnBurrow:
+HunterKillerUnBurrow:
 	waitrand       	1 5
 	imgul          	423 0 0	# Unknown423 (thingy\bDust.grp)
 	playfram       	0x107	# frame set 15
@@ -17457,7 +17476,7 @@ AcidSprayUnBurrow:
 	playfram       	0xd4	# frame set 12
 	wait           	1
 	sigorder       	4
-	goto           	AcidSprayWalkingToIdle
+	goto           	HunterKillerWalkingToIdle
 
 
 # ----------------------------------------------------------------------------- #
