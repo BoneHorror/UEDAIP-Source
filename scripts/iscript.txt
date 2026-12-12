@@ -17257,21 +17257,46 @@ HunterKillerInit:
 	imgul          	30 0 0	# HydraliskShad (zerg\zhyShad.grp)
 HunterKillerWalkingToIdle:
 	playfram       	0x55	# frame set 5
-HunterKillerLocal02:
-	waitrand       	63 75
-	randcondjmp    	25 HunterKillerLocal00
-	randcondjmp    	128 HunterKillerLocal01
-	goto           	HunterKillerLocal02
+HunterKillerIdleLoop:
+	waitrand       	55 75
+	randcondjmp    	38 HunterKillerIdleFlare	
+	randcondjmp    	55 HunterKillerIdleTwitch	
+	randcondjmp    	75 HunterKillerIdleCoil		
+	randcondjmp    	145 HunterKillerIdleScan	
+	goto           	HunterKillerIdleLoop
 
-HunterKillerLocal00:
+HunterKillerIdleFlare:
 	playfram       	0x00	# frame set 0
-	wait           	1
-	playfram       	0x11	# frame set 1
 	wait           	1
 	playfram       	0x22	# frame set 2
 	wait           	1
 	playfram       	0x33	# frame set 3
-	wait           	25
+	wait           	2
+	playfram       	0x44	# frame set 4
+	wait           	3
+	playfram       	0x33
+	wait           	1
+	playfram       	0x44
+	wait           	5
+	playfram       	0x33
+	wait           	1
+	playfram       	0x44
+	waitrand       	12 18
+	playfram       	0x33
+	wait           	3
+	playfram       	0x22
+	wait           	3
+	playfram       	0x11
+	wait           	2
+	playfram       	0x00
+	wait           	2
+	goto           	HunterKillerWalkingToIdle
+
+HunterKillerIdleTwitch:
+	playfram       	0x00	# frame set 0
+	wait           	1
+	playfram       	0x11	# frame set 1
+	wait           	2
 	playfram       	0x22	# frame set 2
 	wait           	1
 	playfram       	0x11	# frame set 1
@@ -17280,68 +17305,97 @@ HunterKillerLocal00:
 	wait           	1
 	goto           	HunterKillerWalkingToIdle
 
-HunterKillerLocal01:
-	randcondjmp    	128 HunterKillerLocal03
+HunterKillerIdleCoil:
 	playfram       	0x66	# frame set 6
-	wait           	1
-	turnccwise     	1
+	wait           	3
 	playfram       	0x77	# frame set 7
-	wait           	1
-	turnccwise     	1
+	wait           	2
 	playfram       	0x88	# frame set 8
-	wait           	1
-	turnccwise     	1
+	waitrand       	9 15
 	playfram       	0x99	# frame set 9
-	wait           	1
-	turnccwise     	1
-	playfram       	0xaa	# frame set 10
-	wait           	1
-	turnccwise     	1
+	wait           	3
 	playfram       	0xbb	# frame set 11
-	wait           	1
-	turnccwise     	1
+	wait           	2
 	goto           	HunterKillerWalkingToIdle
 
-HunterKillerLocal03:
+HunterKillerIdleScan:
 	playfram       	0x66	# frame set 6
+	turnccwise     	2
 	wait           	1
-	turncwise      	1
-	playfram       	0x77	# frame set 7
-	wait           	1
-	turncwise      	1
 	playfram       	0x88	# frame set 8
+	turnccwise     	2
 	wait           	1
-	turncwise      	1
+	playfram       	0x55	# frame set 5
+	waitrand       	10 22
+	randcondjmp    	115 HunterKillerIdleScanBackL
 	playfram       	0x99	# frame set 9
-	wait           	1
-	turncwise      	1
-	playfram       	0xaa	# frame set 10
-	wait           	1
-	turncwise      	1
+	turnccwise     	1
+	wait           	2
 	playfram       	0xbb	# frame set 11
+	turnccwise     	1
+	wait           	2
+	goto           	HunterKillerWalkingToIdle
+
+HunterKillerIdleScanBackL:
+	playfram       	0x11
+	wait           	2
+	playfram       	0xaa	# frame set 10
+	turncwise      	2
 	wait           	1
+	playfram       	0xbb	# frame set 11
 	turncwise      	1
+	wait           	2
+	goto           	HunterKillerWalkingToIdle
+
+HunterKillerIdleScanR:
+	# Snap-scan CW: mirrored
+	playfram       	0x66	# frame set 6
+	turncwise      	2
+	wait           	1
+	playfram       	0x88	# frame set 8
+	turncwise      	2
+	wait           	1
+	playfram       	0x55	# frame set 5
+	waitrand       	10 22
+	randcondjmp    	115 HunterKillerIdleScanBackR
+	playfram       	0x99	# frame set 9
+	turncwise      	1
+	wait           	2
+	playfram       	0xbb	# frame set 11
+	turncwise      	1
+	wait           	2
+	goto           	HunterKillerWalkingToIdle
+
+HunterKillerIdleScanBackR:
+	playfram       	0x11
+	wait           	2
+	playfram       	0xaa	# frame set 10
+	turnccwise     	2
+	wait           	1
+	playfram       	0xbb	# frame set 11
+	turnccwise     	1
+	wait           	2
 	goto           	HunterKillerWalkingToIdle
 
 HunterKillerDeath:
 	playsnd        	867	# Zerg\Hydra\ZHyDth00.WAV
 	setfldirect    	0
-	playfram       	0xcc	# frame set 12
+	playfram       	0xcc
+	wait           	3
+	playfram       	0xcd
 	wait           	2
-	playfram       	0xcd	# frame set 12
+	playfram       	0xce
 	wait           	2
-	playfram       	0xce	# frame set 12
+	playfram       	0xcf
+	wait           	1
+	playfram       	0xd0
+	wait           	1
+	playfram       	0xd1
 	wait           	2
-	playfram       	0xcf	# frame set 12
-	wait           	2
-	playfram       	0xd0	# frame set 12
-	wait           	2
-	playfram       	0xd1	# frame set 12
-	wait           	2
-	playfram       	0xd2	# frame set 12
-	wait           	2
-	playfram       	0xd3	# frame set 12
-	wait           	2
+	playfram       	0xd2
+	wait           	3
+	playfram       	0xd3
+	wait           	3
 	lowsprul       	372 0 0	# Unknown420 (thingy\PlasDrip.grp)
 	wait           	1
 	end            	
@@ -17357,53 +17411,113 @@ HunterKillerGndAttkInit:
 	playfram       	0x33	# frame set 3
 	wait           	1
 HunterKillerGndAttkRpt:
+	playfram       	0x33
 	wait           	1
 	playfram       	0x44	# frame set 4
 	playsnd        	64	# Bullet\SpoogHit.wav
 	sproluselo     	332 0	# NeedleSpines (thingy\spooge.grp)
 	attack         	
 	if upgrade(player, 63) > 0 goto UpgradedHKAtk
-	wait           	5
+	wait           	2
+	playfram       	0x33
+	wait           	3
+	playfram       	0x44	# shot 2
 	attack         	
-	wait           	5
+	wait           	2
+	playfram       	0x33
+	wait           	2
+	playfram       	0x22
+	wait           	2
+	playfram       	0x33
+	wait           	2
+	playfram       	0x44	# shot 3
 	playsnd        	110	# Bullet\zdeAtt00.wav
+	sproluselo     	332 0	# NeedleSpines (thingy\spooge.grp)
 	attack         	
-	wait           	5
+	wait           	2
+	playfram       	0x33
+	wait           	2
+	playfram       	0x44	# shot 4
 	attack         	
-	wait           	5
+	wait           	2
+	playfram       	0x33
+	wait           	3
+	playfram       	0x44	# shot 5
+	sproluselo     	332 0	# NeedleSpines (thingy\spooge.grp)
 	attack         	
-	wait           	5
-	playfram       	0x33	# frame set 3
-	wait           	1
+	wait           	3
+	playfram       	0x33
+	wait           	3
 	nobrkcodeend   	
 	gotorepeatattk 	
-	ignorerest     	
-HunterKillerGndAttkToIdle:
-	playfram       	0x22	# frame set 2
-	wait           	1
-	playfram       	0x11	# frame set 1
-	wait           	1
-	playfram       	0x00	# frame set 0
-	wait           	1
-	goto           	HunterKillerWalkingToIdle
+	goto           	HunterKillerAttkCooldown
 
 UpgradedHKAtk:
-	wait           	3
-	attack         	
-	wait           	3
-	playsnd        	110	# Bullet\zdeAtt00.wav
-	attack         	
-	wait           	3
-	attack         	
-	wait           	3
-	attack         	
-	wait           	3
-	playfram       	0x33	# frame set 3
+	wait           	2
+	playfram       	0x33
 	wait           	1
+	playfram       	0x44	# shot 2
+	attack         	
+	wait           	2
+	playfram       	0x33
+	wait           	1
+	playfram       	0x44	# shot 3
+	playsnd        	110	# Bullet\zdeAtt00.wav
+	sproluselo     	332 0	# NeedleSpines (thingy\spooge.grp)
+	attack         	
+	wait           	1
+	playfram       	0x22
+	wait           	1
+	playfram       	0x33
+	wait           	1
+	playfram       	0x44	# shot 4
+	attack         	
+	wait           	2
+	playfram       	0x33
+	wait           	1
+	playfram       	0x44	# shot 5
+	sproluselo     	332 0	# NeedleSpines (thingy\spooge.grp)
+	attack         	
+	wait           	2
+	playfram       	0x33
+	wait           	2
 	nobrkcodeend   	
 	gotorepeatattk 	
-	ignorerest
-	goto HunterKillerGndAttkToIdle
+
+HunterKillerAttkCooldown:
+	playfram       	0x22
+	wait           	4
+	playfram       	0x11
+	waitrand       	6 10
+HunterKillerAttkBreathe:
+	playfram       	0x22
+	waitrand       	5 8
+	randcondjmp    	90 HunterKillerAttkTwitch
+	playfram       	0x33
+	waitrand       	6 10
+	playfram       	0x22
+	waitrand       	4 7
+	playfram       	0x11
+	waitrand       	6 10
+	goto           	HunterKillerGndAttkToIdle
+
+HunterKillerAttkTwitch:
+	playfram       	0x33
+	wait           	2
+	playfram       	0x22
+	wait           	1
+	playfram       	0x33
+	wait           	3
+	goto           	HunterKillerGndAttkToIdle
+
+HunterKillerGndAttkToIdle:
+	playfram       	0x22	# frame set 2
+	wait           	2
+	playfram       	0x11	# frame set 1
+	wait           	2
+	playfram       	0x00	# frame set 0
+	wait           	2
+	goto           	HunterKillerWalkingToIdle
 
 HunterKillerCastSpell:
 	playfram       	0x22	# frame set 2
@@ -17426,19 +17540,55 @@ HunterKillerWalking:
 	playfram       	0x77	# frame set 7
 	move           	2
 	wait           	1
-	playfram       	0x88	# frame set 8
-	move           	6
+	playfram       	0x88	# frame set 8 
+	randcondjmp    	64 HunterKillerWalkTwitch
+	move           	2
+	wait           	1
+	move           	2
 	wait           	1
 	playfram       	0x99	# frame set 9
-	move           	6
+	move           	5
 	wait           	1
 	playfram       	0xaa	# frame set 10
+	move           	7
+	wait           	1
+	move           	7
+	wait           	1
+	playfram       	0xbb	# frame set 11 
+	move           	6
+	wait           	1
+	move           	4
+	wait           	1
+	playfram       	0x55	# frame set 5 
+	move           	2
+	wait           	1
+	goto           	HunterKillerWalking
+
+HunterKillerWalkTwitch:
+	move           	1
+	wait           	1
+	playfram       	0x77
+	move           	0
+	wait           	1
+	playfram       	0x88
+	move           	2
+	wait           	1
+	playfram       	0x99	# frame set 9
+	move           	8
+	wait           	1
+	playfram       	0xaa	# frame set 10
+	move           	9
+	wait           	1
 	move           	6
 	wait           	1
 	playfram       	0xbb	# frame set 11
-	move           	2
+	move           	5
+	wait           	1
+	move           	4
 	wait           	1
 	playfram       	0x55	# frame set 5
+	move           	3
+	wait           	1
 	goto           	HunterKillerWalking
 
 HunterKillerSpecialState2:
