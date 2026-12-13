@@ -93,7 +93,6 @@ idle_orders 10 16 2 scourge 250 guardian|scout|corsair|devourer|carrier|valhalla
 idle_orders 10 16 3 scourge 275 devourer|carrier|valhalla|science_vessel 80 Health(LessThan 250)
 idle_orders 120 0 1 queen 1024 overlord|observer|science_vessel|defiler|skywing|dropship|shuttle|arbiter|valhalla|defiler|queen|ghost 30 WithoutSpellEffects(Parasite)|RandomRate(280 820)
 idle_orders 27 13 1 queen 1532 command_center 80 health(LessThanPercent,66)
-farms_timing
 max_workers 24
 wait 25
 
@@ -111,6 +110,7 @@ upgrade 1 z_flyer_carapace 30
 upgrade 1 z_carapace 30
 wait 1215
 
+upgrade_jump 13 Exactly_Call 74 7 hard_setup
 upgrade_jump 13 Exactly 74 6 easy_skip_def
 defensebuild_gg 1 queen
 defenseuse_gg 1 queen
@@ -150,6 +150,7 @@ train 4 infested_terran
 attack_add 16 zergling
 attack_add 8 hydralisk
 attack_add 4 infested_terran
+upgrade_jump 13 Exactly_Call 74 7 h_defiler
 attack_to Loc.87 Loc.113
 #island to right entrance
 wait 100
@@ -300,6 +301,7 @@ train 3 infested_terran
 attack_add 16 zergling
 attack_add 11 hydralisk
 attack_add 3 infested_terran
+upgrade_jump 13 Exactly_Call 74 7 h_defiler
 attack_prepare
 wait 500
 
@@ -332,6 +334,7 @@ attack_add 8 hydralisk
 attack_add 4 mutalisk
 attack_add 4 infested_terran
 attack_add 6 scourge
+upgrade_jump 13 Exactly_Call 74 7 h_defiler
 attack_prepare
 wait 500
 
@@ -345,6 +348,29 @@ attack_do
 attack_clear
 goto block3
 
+:hard_setup
+max_force 1505
+define_max 2 hdefiler
+defensebuild_gg 1 hdefiler
+defenseuse_gg 1 hdefiler
+idle_orders Consume 16 1 hdefiler 512 zergling 70 NotEnemies|Own|Health(LessThanPercent 80)|Self(Energy(LessThanPercent 50))
+idle_orders Consume 16 1 hdefiler 512 broodling 70 NotEnemies|Own|Health(LessThanPercent 100)|Self(Energy(LessThanPercent 50))
+idle_orders 119 64 1 hdefiler 512 zergling 30 own|allied|notenemies|incombat|Count(AtLeast 3 100 14)
+idle_orders 119 64 1 hdefiler 512 ultralisk|infested_terran 50 own|allied|notenemies|incombat|Count(AtLeast 2 100 14)
+idle_orders 119 64 1 hdefiler 512 ultralisk 30 own|notenemies|incombat
+idle_orders 119 64 1 hdefiler 512 hultralisk 70 own|notenemies|incombat
+idle_orders 119 64 1 hdefiler 512 zergling 10 own|notenemies|incombat
+idle_orders 119 64 1 hdefiler 512 lurker 40 own|notenemies|incombat
+idle_orders 119 64 1 hdefiler 512 lurker 90 own|notenemies|incombat|Count(AtLeast 2 100 14)
+idle_orders 119 64 1 hdefiler 512 hydralisk 55 own|notenemies|incombat|count(AtLeast 3 60 13)
+idle_orders 144 64 1 hdefiler 512 group_men 55 incombat|count(AtLeast 3 120 14) 
+idle_orders 144 64 1 hdefiler 512 high_templar|scout|corsair|wraith|science_vessel|siege_tank|goliath 80 incombat|count(AtLeast 3 120 14)
+idle_orders 144 64 1 hdefiler 512 arbiter|reaver|battlecruiser|carrier 115 incombat|count(AtLeast 2 120 14)
+idle_orders 144 64 1 hdefiler 512 arbiter|battlecruiser|carrier 80 incombat
+idle_orders 144 64 1 hdefiler 512 ghost|vulture|dropship|shuttle 55 incombat|count(AtLeast 4 120 14)
+place_guard hdefiler 0
+return
+
 :hard_infested
 attack_add 2 infested_terran
 return
@@ -352,6 +378,10 @@ return
 :hard_guardian
 train 2 guardian
 attack_add 2 guardian
+return
+
+:h_defiler
+attack_add 1 hdefiler
 return
 
 :zerg_town
