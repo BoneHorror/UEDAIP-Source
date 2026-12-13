@@ -46,6 +46,9 @@ max_workers 20
 wait 1500
 
 build 10 probe 80
+call wait_attack
+call hold_attack
+
 prep_down 6 2 zealot
 prep_down 6 1 scout
 attack_prepare
@@ -53,6 +56,7 @@ wait 500
 
 attack_do
 attack_clear
+call release_attack
 deaths 6 Add 1 valkyrie domloop
 wait 3500
 
@@ -62,12 +66,16 @@ train 1 carrier
 wait 50
 
 deaths 6 AtLeast 1 valkyrie valk_wait1
+call wait_attack
+call hold_attack
+
 prep_down 1 1 carrier
 attack_prepare
 wait 500
 
 attack_do
 attack_clear
+call release_attack
 build 20 probe 80
 deaths 6 Add 1 valkyrie domloop
 upgrade 1 p_ground_weapon 30
@@ -84,6 +92,9 @@ train 1 carrier
 wait 50
 
 deaths 6 AtLeast 1 valkyrie valk_wait2
+call wait_attack
+call hold_attack
+
 prep_down 4 4 zealot
 prep_down 5 2 scout
 prep_down 8 2 dragoon
@@ -94,6 +105,7 @@ wait 500
 
 attack_do
 attack_clear
+call release_attack
 deaths 6 Add 1 valkyrie domloop
 upgrade 1 robotics_speed 30
 upgrade 2 p_ground_weapon 30
@@ -110,6 +122,9 @@ wait 50
 
 deaths 6 AtLeast 1 valkyrie valk_wait3
 train 1 carrier
+call wait_attack
+call hold_attack
+
 prep_down 5 2 zealot
 prep_down 8 2 dragoon
 prep_down 4 3 scout
@@ -119,6 +134,12 @@ wait 500
 
 attack_do
 attack_clear
+call release_attack
+wait 50
+
+call wait_attack
+call hold_attack
+
 prep_down 1 2 archon
 prep_down 1 1 carrier
 attack_prepare
@@ -126,6 +147,7 @@ wait 500
 
 attack_do
 attack_clear
+call release_attack
 deaths 6 Add 1 valkyrie domloop
 upgrade 1 zealot_speed 30
 upgrade 1 scout_speed 30
@@ -141,6 +163,9 @@ wait 500
 wait 50
 
 deaths 6 AtLeast 1 valkyrie valk_wait4
+call wait_attack
+call hold_attack
+
 prep_down 5 2 zealot
 prep_down 7 3 dragoon
 prep_down 1 2 carrier
@@ -149,6 +174,7 @@ wait 500
 
 attack_do
 attack_clear
+call release_attack
 deaths 6 Add 1 valkyrie domloop
 define_max 3 carrier
 upgrade 1 carrier_capacity 30
@@ -166,6 +192,9 @@ wait 1000
 wait 50
 
 deaths 6 AtLeast 1 valkyrie valk_wait5
+call wait_attack
+call hold_attack
+
 prep_down 1 2 carrier
 prep_down 1 2 archon
 prep_down 4 3 zealot
@@ -174,6 +203,7 @@ wait 500
 
 attack_do
 attack_clear
+call release_attack
 deaths 6 Add 1 valkyrie domloop
 upgrade 3 p_plasma_shield 30
 upgrade 1 reaver_capacity 30
@@ -185,6 +215,9 @@ wait 1500
 wait 50
 
 deaths 6 AtLeast 1 valkyrie valk_wait6
+call wait_attack
+call hold_attack
+
 prep_down 4 2 scout
 prep_down 6 3 dragoon
 prep_down 2 1 archon
@@ -195,6 +228,7 @@ wait 500
 
 attack_do
 attack_clear
+call release_attack
 deaths 6 Add 1 valkyrie domloop
 wait 3500
 
@@ -202,6 +236,9 @@ wait 3500
 wait 50
 
 deaths 6 AtLeast 1 valkyrie valk_wait7
+call wait_attack
+call hold_attack
+
 prep_down 4 3 zealot
 prep_down 5 3 dragoon
 attack_prepare
@@ -209,6 +246,7 @@ wait 500
 
 attack_do
 attack_clear
+call release_attack
 deaths 6 Add 1 valkyrie domloop
 wait 3500
 
@@ -216,6 +254,9 @@ wait 3500
 wait 50
 
 deaths 6 AtLeast 1 valkyrie valk_wait8
+call wait_attack
+call hold_attack
+
 prep_down 1 2 archon
 prep_down 5 4 dragoon
 attack_prepare
@@ -223,6 +264,7 @@ wait 500
 
 attack_do
 attack_clear
+call release_attack
 deaths 6 Add 1 valkyrie domloop
 wait 2500
 
@@ -233,6 +275,9 @@ wait 1000
 wait 50
 
 deaths 6 AtLeast 1 valkyrie valk_wait9
+call wait_attack
+call hold_attack
+
 prep_down 1 2 carrier
 prep_down 3 3 scout
 attack_prepare
@@ -240,6 +285,12 @@ wait 500
 
 attack_do
 attack_clear
+call release_attack
+wait 50
+
+call wait_attack
+call hold_attack
+
 prep_down 1 2 archon
 prep_down 2 3 zealot
 attack_prepare
@@ -247,7 +298,13 @@ wait 500
 
 attack_do
 attack_clear
+call release_attack
 train 1 carrier
+wait 25
+
+call wait_attack
+call hold_attack
+
 prep_down 3 3 scout
 prep_down 3 5 dragoon
 attack_prepare
@@ -255,6 +312,7 @@ wait 500
 
 attack_do
 attack_clear
+call release_attack
 deaths 6 Add 1 valkyrie domloop
 goto domloop
 
@@ -328,3 +386,30 @@ wait 16
 
 notowns_jump fleet_beacon def_2
 goto def_1
+
+:hold_attack
+deaths 13 Add 1 firebat blockcrr
+return
+
+:release_attack
+deaths 13 Set 0 firebat blockcrr
+return
+
+:wait_attack
+wait 16
+
+deaths 13 AtLeast 2 firebat ensure_attack
+deaths 13 Exactly 1 firebat wait_attack
+#loop if another script started an attack
+return
+
+:ensure_attack
+load_bank Ensures
+wait 1
+
+print Ensure_TwoOrMore_PleaseReportMeIfSeen
+bank_data Set 1 Ensures Ensure_TwoOrMore wait_attack
+bank_data Set 0 Ensures Ensure_Compare wait_attack
+save_bank Ensures
+deaths 13 Set 0 firebat templar_ensure
+return
