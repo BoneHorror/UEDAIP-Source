@@ -35,7 +35,6 @@ define_max 2 guardian
 define_max 1 hdefiler
 define_max 255 devourer
 define_max 6 ultralisk
-farms_timing
 idle_orders DisableBuiltin 0 0 0 0 0 0 0
 idle_orders 119 64 1 defiler 512 ultralisk 70 own|allied|notenemies|incombat
 idle_orders 119 64 1 defiler 512 zergling 30 own|allied|notenemies|incombat|Count(AtLeast 3 80 14)
@@ -52,6 +51,7 @@ wait 150
 build 15 drone 80
 wait 1825
 
+upgrade_jump 13 Exactly_Call 74 7 h_setup
 multirun grand_exchange
 tech consume 30
 defensebuild_gg 1 zergling
@@ -299,6 +299,13 @@ return
 wait_train 32 ultralisk
 send_suicide 0
 stop
+
+:h_setup
+max_force 953
+help_iftrouble
+defensebuild_ag 1 defiler
+defenseuse_ag 1 defiler
+return
 
 :grand_exchange
 wait 2650
