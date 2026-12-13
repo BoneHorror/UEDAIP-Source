@@ -80,8 +80,12 @@ upgrade 1 p_plasma_shield 30
 upgrade 1 p_armor 30
 upgrade 1 p_plating 30
 upgrade 1 dragoon_range 30
-wait 3000
+wait 2040
 
+upgrade_jump 13 Exactly 74 7 h_skip_1
+wait 960
+
+:h_skip_1
 upgrade 1 one_with_khala 30
 train 1 carrier
 call wait_attack
@@ -106,8 +110,12 @@ upgrade 2 p_plating 30
 upgrade 1 shuttle_speed 30
 upgrade 1 scout_sight 30
 upgrade 1 observer_speed 30
-wait 3000
+wait 2040
 
+upgrade_jump 13 Exactly 74 7 h_skip_2
+wait 960
+
+:h_skip_2
 train 1 carrier
 call wait_attack
 call hold_attack
@@ -201,8 +209,12 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-wait 3500
+wait 2040
 
+upgrade_jump 13 Exactly 74 7 h_skip_3
+wait 1460
+
+:h_skip_3
 call wait_attack
 call hold_attack
 
@@ -349,11 +361,11 @@ notowns_jump fleet_beacon def_2
 goto def_1
 
 :hold_attack
-deaths 13 Add 1 firebat blockcrr
+deaths 13 Add 1 firebat wait_attack
 return
 
 :release_attack
-deaths 13 Set 0 firebat blockcrr
+deaths 13 Set 0 firebat wait_attack
 return
 
 :wait_attack
@@ -372,5 +384,5 @@ print Ensure_TwoOrMore_PleaseReportMeIfSeen
 bank_data Set 1 Ensures Ensure_TwoOrMore wait_attack
 bank_data Set 0 Ensures Ensure_Compare wait_attack
 save_bank Ensures
-deaths 13 Set 0 firebat templar_ensure
+deaths 13 Set 0 firebat wait_attack
 return

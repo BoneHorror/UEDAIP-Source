@@ -21,6 +21,7 @@ build 1 shield_battery 80
 max_workers 20
 wait 2500
 
+upgrade_jump 13 Exactly_Call 74 7 h_setup
 upgrade_jump 13 Exactly_Call 74 6 easy_extra_wait
 build 10 probe 80
 call wait_attack
@@ -81,8 +82,12 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-wait 4500
+wait 2000
 
+upgrade_jump 13 Exactly 74 7 h_skip_1
+wait 2500
+
+:h_skip_1
 call wait_attack
 call hold_attack
 
@@ -93,12 +98,17 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-wait 4250
+wait 2000
 
+upgrade_jump 13 Exactly 74 7 h_skip_2
+wait 2250
+
+:h_skip_2
 call wait_attack
 call hold_attack
 
 attack_add 7 zealot
+upgrade_jump 13 Exactly_Call 74 7 h_add_2
 attack_prepare
 wait 500
 
@@ -124,6 +134,7 @@ call wait_attack
 call hold_attack
 
 attack_add 2 reaver
+upgrade_jump 13 Exactly_Call 74 7 h_add_1
 attack_prepare
 wait 500
 
@@ -136,6 +147,7 @@ call wait_attack
 call hold_attack
 
 attack_add 5 dragoon
+upgrade_jump 13 Exactly_Call 74 7 h_add_2
 attack_prepare
 wait 500
 
@@ -148,6 +160,7 @@ call wait_attack
 call hold_attack
 
 attack_add 8 zealot
+upgrade_jump 13 Exactly_Call 74 7 h_add_1
 attack_prepare
 wait 500
 
@@ -161,6 +174,7 @@ call hold_attack
 
 attack_add 2 archon
 attack_add 2 reaver
+upgrade_jump 13 Exactly_Call 74 7 h_add_2
 attack_prepare
 wait 500
 
@@ -188,6 +202,8 @@ call hold_attack
 
 attack_add 2 archon
 attack_add 2 reaver
+upgrade_jump 13 Exactly_Call 74 7 h_add_1
+upgrade_jump 13 Exactly_Call 74 7 h_add_2
 attack_prepare
 wait 500
 
@@ -215,6 +231,7 @@ call hold_attack
 attack_add 3 zealot
 attack_add 2 dragoon
 attack_add 1 reaver
+upgrade_jump 13 Exactly_Call 74 7 h_add_2
 attack_prepare
 wait 500
 
@@ -223,17 +240,31 @@ attack_clear
 call release_attack
 goto block1
 
+:h_setup
+place_guard hornet 0
+place_guard hornet 1
+place_guard hornet 2
+return
+
+:h_add_1
+attack_add 2 dragoon
+return
+
+:h_add_2
+attack_add 4 hornet
+return
+
 :easy_extra_wait
 wait 2025
 
 return
 
 :hold_attack
-deaths 13 Add 1 firebat blockcrr
+deaths 13 Add 1 firebat block1
 return
 
 :release_attack
-deaths 13 Set 0 firebat blockcrr
+deaths 13 Set 0 firebat block1
 return
 
 :wait_attack
@@ -252,6 +283,6 @@ print Ensure_TwoOrMore_PleaseReportMeIfSeen
 bank_data Set 1 Ensures Ensure_TwoOrMore wait_attack
 bank_data Set 0 Ensures Ensure_Compare wait_attack
 save_bank Ensures
-deaths 13 Set 0 firebat templar_ensure
+deaths 13 Set 0 firebat block1
 return
 
