@@ -33,6 +33,7 @@ define_max 5 shuttle
 define_max 5 observer
 define_max 9 scout
 define_max 2 carrier
+define_max 255 hornet
 multirun defense_cycle
 idle_orders 10 16 2 zealot 160 drone|scv|probe 100 0
 idle_orders 10 16 3 scout 192 drone|scv|probe 90 0
@@ -45,6 +46,7 @@ check_transports
 max_workers 20
 wait 1500
 
+upgrade_jump 13 Exactly_Call 74 7 h_setup
 build 10 probe 80
 call wait_attack
 call hold_attack
@@ -57,15 +59,10 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Add 1 valkyrie domloop
 wait 3500
 
 build 15 probe 80
 train 1 carrier
-:valk_wait1
-wait 50
-
-deaths 6 AtLeast 1 valkyrie valk_wait1
 call wait_attack
 call hold_attack
 
@@ -77,7 +74,6 @@ attack_do
 attack_clear
 call release_attack
 build 20 probe 80
-deaths 6 Add 1 valkyrie domloop
 upgrade 1 p_ground_weapon 30
 upgrade 1 p_air_weapon 30
 upgrade 1 p_plasma_shield 30
@@ -88,10 +84,6 @@ wait 3000
 
 upgrade 1 one_with_khala 30
 train 1 carrier
-:valk_wait2
-wait 50
-
-deaths 6 AtLeast 1 valkyrie valk_wait2
 call wait_attack
 call hold_attack
 
@@ -106,7 +98,6 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Add 1 valkyrie domloop
 upgrade 1 robotics_speed 30
 upgrade 2 p_ground_weapon 30
 upgrade 2 p_air_weapon 30
@@ -117,10 +108,6 @@ upgrade 1 scout_sight 30
 upgrade 1 observer_speed 30
 wait 3000
 
-:valk_wait3
-wait 50
-
-deaths 6 AtLeast 1 valkyrie valk_wait3
 train 1 carrier
 call wait_attack
 call hold_attack
@@ -148,7 +135,6 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Add 1 valkyrie domloop
 upgrade 1 zealot_speed 30
 upgrade 1 scout_speed 30
 upgrade 1 observer_sight 30
@@ -159,10 +145,6 @@ upgrade 2 one_with_khala 30
 train 1 carrier
 wait 500
 
-:valk_wait4
-wait 50
-
-deaths 6 AtLeast 1 valkyrie valk_wait4
 call wait_attack
 call hold_attack
 
@@ -175,7 +157,6 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Add 1 valkyrie domloop
 define_max 3 carrier
 upgrade 1 carrier_capacity 30
 upgrade 1 scarab_damage 30
@@ -188,10 +169,6 @@ wait 2000
 train 1 carrier
 wait 1000
 
-:valk_wait5
-wait 50
-
-deaths 6 AtLeast 1 valkyrie valk_wait5
 call wait_attack
 call hold_attack
 
@@ -204,17 +181,12 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Add 1 valkyrie domloop
 upgrade 3 p_plasma_shield 30
 upgrade 1 reaver_capacity 30
 train 1 carrier
 :domloop
 wait 1500
 
-:valk_wait6
-wait 50
-
-deaths 6 AtLeast 1 valkyrie valk_wait6
 call wait_attack
 call hold_attack
 
@@ -229,13 +201,8 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Add 1 valkyrie domloop
 wait 3500
 
-:valk_wait7
-wait 50
-
-deaths 6 AtLeast 1 valkyrie valk_wait7
 call wait_attack
 call hold_attack
 
@@ -247,13 +214,8 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Add 1 valkyrie domloop
 wait 3500
 
-:valk_wait8
-wait 50
-
-deaths 6 AtLeast 1 valkyrie valk_wait8
 call wait_attack
 call hold_attack
 
@@ -265,16 +227,11 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Add 1 valkyrie domloop
 wait 2500
 
 train 1 carrier
 wait 1000
 
-:valk_wait9
-wait 50
-
-deaths 6 AtLeast 1 valkyrie valk_wait9
 call wait_attack
 call hold_attack
 
@@ -313,7 +270,6 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Add 1 valkyrie domloop
 goto domloop
 
 :defense_cycle
@@ -380,6 +336,11 @@ wait 16
 random_jump 128 pick_west
 notowns_jump robotics_support_bay def_1
 goto def_2
+
+:h_setup
+max_force 1200
+define_max 10 hornet
+return
 
 :pick_west
 wait 16

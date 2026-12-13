@@ -23,10 +23,6 @@ wait 2500
 
 upgrade_jump 13 Exactly_Call 74 6 easy_extra_wait
 build 10 probe 80
-:valk_wait1
-wait 50
-
-deaths 6 AtMost 0 valkyrie valk_wait1
 call wait_attack
 call hold_attack
 
@@ -38,72 +34,55 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Subtract 1 valkyrie block1
 wait 2785
 
 build 16 probe 80
-:valk_wait2
-wait 50
-
-deaths 6 AtMost 0 valkyrie valk_wait2
 call wait_attack
 call hold_attack
 
 attack_add 1 archon
 attack_add 2 zealot
+upgrade_jump 13 Exactly_Call 74 7 h_add_1
 attack_prepare
 wait 500
 
 attack_do
 attack_clear
 call release_attack
-deaths 6 Subtract 1 valkyrie block1
 wait 2665
 
 upgrade_jump 13 Exactly_Call 74 6 easy_extra_wait
 build 20 probe 80
-:valk_wait3
-wait 50
-
-deaths 6 AtMost 0 valkyrie valk_wait3
 call wait_attack
 call hold_attack
 
 attack_add 2 zealot
 attack_add 2 dragoon
 attack_add 1 reaver
+upgrade_jump 13 Exactly_Call 74 7 h_add_2
 attack_prepare
 wait 500
 
 attack_do
 attack_clear
 call release_attack
-deaths 6 Subtract 1 valkyrie block1
 wait 3400
 
 upgrade_jump 13 Exactly_Call 74 6 easy_extra_wait
-:valk_wait4
-wait 50
-
-deaths 6 AtMost 0 valkyrie valk_wait4
 call wait_attack
 call hold_attack
 
 attack_add 2 reaver
 attack_add 3 dragoon
+upgrade_jump 13 Exactly_Call 74 7 h_add_2
 attack_prepare
 wait 500
 
 attack_do
 attack_clear
 call release_attack
-deaths 6 Subtract 1 valkyrie block1
 wait 4500
 
-:valk_wait5
-wait 50
-
-deaths 6 AtMost 0 valkyrie valk_wait5
 call wait_attack
 call hold_attack
 
@@ -114,13 +93,8 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Subtract 1 valkyrie block1
 wait 4250
 
-:valk_wait6
-wait 50
-
-deaths 6 AtMost 0 valkyrie valk_wait6
 call wait_attack
 call hold_attack
 
@@ -131,13 +105,8 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Subtract 1 valkyrie block1
 wait 3150
 
-:valk_wait7
-wait 50
-
-deaths 6 AtMost 0 valkyrie valk_wait7
 call wait_attack
 call hold_attack
 
@@ -149,13 +118,8 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Subtract 1 valkyrie block1
 wait 4500
 
-:valk_wait8
-wait 50
-
-deaths 6 AtMost 0 valkyrie valk_wait8
 call wait_attack
 call hold_attack
 
@@ -166,13 +130,8 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Subtract 1 valkyrie block1
 wait 3500
 
-:valk_wait9
-wait 50
-
-deaths 6 AtMost 0 valkyrie valk_wait9
 call wait_attack
 call hold_attack
 
@@ -183,13 +142,8 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Subtract 1 valkyrie block1
 wait 2500
 
-:valk_wait10
-wait 50
-
-deaths 6 AtMost 0 valkyrie valk_wait10
 call wait_attack
 call hold_attack
 
@@ -200,13 +154,8 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Subtract 1 valkyrie block1
 wait 2500
 
-:valk_wait11
-wait 50
-
-deaths 6 AtMost 0 valkyrie valk_wait11
 call wait_attack
 call hold_attack
 
@@ -218,13 +167,8 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Subtract 1 valkyrie block1
 wait 3500
 
-:valk_wait12
-wait 50
-
-deaths 6 AtMost 0 valkyrie valk_wait12
 call wait_attack
 call hold_attack
 
@@ -236,14 +180,9 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Subtract 1 valkyrie block1
 :block1
 wait 3500
 
-:valk_wait13
-wait 50
-
-deaths 6 AtMost 0 valkyrie valk_wait13
 call wait_attack
 call hold_attack
 
@@ -282,7 +221,6 @@ wait 500
 attack_do
 attack_clear
 call release_attack
-deaths 6 Subtract 1 valkyrie block1
 goto block1
 
 :easy_extra_wait
