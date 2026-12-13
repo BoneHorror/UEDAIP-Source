@@ -10,6 +10,9 @@ default_min 0
 wait 1
 
 notowns_jump nydus_canal ued_chase
+wait 500
+
+upgrade_jump 13 Exactly_Call 74 7 hard_nydus
 define_max 7 hhydralisk
 define_max 8 hzergling
 defensebuild_gg 1 hhydralisk
@@ -18,7 +21,7 @@ defensebuild_gg 1 hzergling
 defenseuse_gg 1 hzergling
 defensebuild_ag 1 hhydralisk
 defenseuse_ag 1 hhydralisk
-wait 11000
+wait 10500
 
 train 1 hhydralisk
 wait_train 1 hhydralisk
@@ -83,6 +86,112 @@ wait 500
 attack_do
 attack_clear
 goto block1
+
+:hard_nydus
+define_max 7 hhydralisk
+define_max 8 hzergling
+define_max 1 hultralisk
+define_max 1 hdefiler
+defensebuild_gg 1 hultralisk
+defenseuse_gg 1 hultralisk
+defensebuild_gg 1 hdefiler
+defenseuse_gg 1 hdefiler
+defensebuild_gg 1 hhydralisk
+defenseuse_gg 1 hhydralisk
+defensebuild_gg 1 hzergling
+defenseuse_gg 1 hzergling
+defensebuild_ag 1 hhydralisk
+defenseuse_ag 1 hhydralisk
+tech_jump 13 Set consume 1 block1
+tech_jump 13 Set plague 1 block1
+idle_orders Consume 16 1 hdefiler 512 zergling 70 NotEnemies|Own|Health(LessThanPercent 80)|Self(Energy(LessThanPercent 50))
+idle_orders Consume 16 1 hdefiler 512 broodling 70 NotEnemies|Own|Health(LessThanPercent 100)|Self(Energy(LessThanPercent 50))
+idle_orders 119 64 1 hdefiler 512 zergling 30 own|allied|notenemies|incombat|Count(AtLeast 3 100 14)
+idle_orders 119 64 1 hdefiler 512 ultralisk 50 own|allied|notenemies|incombat|Count(AtLeast 2 100 14)
+idle_orders 119 64 1 hdefiler 512 ultralisk 30 own|notenemies|incombat
+idle_orders 119 64 1 hdefiler 512 hultralisk 70 own|notenemies|incombat
+idle_orders 119 64 1 hdefiler 512 zergling 10 own|notenemies|incombat
+idle_orders 119 64 1 hdefiler 512 lurker 40 own|notenemies|incombat
+idle_orders 119 64 1 hdefiler 512 lurker 90 own|notenemies|incombat|Count(AtLeast 2 100 14)
+idle_orders 119 64 1 hdefiler 512 hydralisk 55 own|notenemies|incombat|count(AtLeast 3 60 13)
+idle_orders 144 64 1 hdefiler 512 group_men 55 incombat|count(AtLeast 3 120 14) 
+idle_orders 144 64 1 hdefiler 512 high_templar|scout|corsair|wraith|science_vessel|siege_tank|goliath 80 incombat|count(AtLeast 3 120 14)
+idle_orders 144 64 1 hdefiler 512 arbiter|reaver|battlecruiser|carrier 115 incombat|count(AtLeast 2 120 14)
+idle_orders 144 64 1 hdefiler 512 arbiter|battlecruiser|carrier 80 incombat
+idle_orders 144 64 1 hdefiler 512 ghost|vulture|dropship|shuttle 55 incombat|count(AtLeast 4 120 14)
+place_guard hultralisk 0
+place_guard hdefiler 0
+wait 8650
+
+train 1 hhydralisk
+wait_train 1 hhydralisk
+attack_add 1 hhydralisk
+attack_add 2 hzergling
+attack_prepare
+wait 500
+
+attack_do
+attack_clear
+upgrade_jump 0 Set z_carapace 1 block1
+upgrade_jump 0 Set z_missile_attack 1 block1
+upgrade_jump 0 Set z_melee_attack 1 block1
+upgrade_jump 0 Set zergling_attack 1 block1
+wait 4950
+
+train 1 hdefiler
+train 6 hzergling
+attack_add 1 hdefiler
+attack_add 6 hzergling
+attack_prepare
+wait 500
+
+attack_do
+attack_clear
+upgrade_jump 0 Set z_carapace 2 block1
+upgrade_jump 0 Set z_missile_attack 2 block1
+upgrade_jump 0 Set z_melee_attack 2 block1
+upgrade_jump 0 Set hydra_attack 1 block1
+upgrade_jump 0 Set ultralisk_speed 1 block1
+wait 6210
+
+train 1 hultralisk
+train 4 hhydralisk
+attack_add 4 hhydralisk
+attack_add 1 hultralisk
+attack_prepare
+wait 500
+
+attack_do
+attack_clear
+upgrade_jump 0 Set z_carapace 3 block1
+upgrade_jump 0 Set z_missile_attack 3 block1
+upgrade_jump 0 Set z_melee_attack 3 block1
+upgrade_jump 0 Set defiler_mana 1 block1
+upgrade_jump 0 Set voracity 1 block1
+:hard_loop
+wait 5500
+
+train 6 hzergling
+train 1 hdefiler
+attack_add 1 hdefiler
+attack_add 6 hzergling
+attack_prepare
+wait 500
+
+attack_do
+attack_clear
+wait 3500
+
+train 7 hhydralisk
+attack_add 7 hhydralisk
+attack_prepare
+wait 500
+
+attack_do
+attack_clear
+train 1 hultralisk
+attack_add 1 hultralisk
+goto hard_loop
 
 :ued_chase
 wait 25
