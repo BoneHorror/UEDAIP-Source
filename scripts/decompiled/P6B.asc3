@@ -27,10 +27,23 @@ build 11 drone 80
 wait 4560
 
 build 1 lair 80
+upgrade_jump 13 Exactly 74 7 hard_finish
 wait 25605
 
 max_workers 255
 :block1
 wait 1500
 
+goto block1
+
+:hard_finish
+place_guard hydralisk 0
+place_guard mutalisk 0
+wait 15605
+
+build 1 hive 80
+build 2 nydus_canal 80
+wait 10000
+
+max_workers 255
 goto block1
