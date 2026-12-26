@@ -354,16 +354,12 @@ defenseuse_aa 2 hornet
 max_force 1500
 max_workers 26
 farms_timing
-under_attack 0
 wait 50
 
 :1block
 wait 16
 
-resources_jump 500 0 cont1
-goto 1block
-
-:cont1
+resources 13 AtMost Ore 500 1block
 set_attacks 2
 expand 2 small_outpost
 wait 25
@@ -382,7 +378,7 @@ defenseuse_gg 1 dragoon
 bank_data Exactly 1 xp3 beacon carrier_branch
 attack_add 4 zealot
 attack_add 2 hornet
-target_expansion
+attack_prepare
 wait 500
 
 attack_do
@@ -390,10 +386,7 @@ attack_clear
 :2block
 wait 16
 
-resources_jump 500 200 cont2
-goto 2block
-
-:cont2
+resources 13 AtMost Ore 600 2block
 build 2 forge 80
 build 1 stargate 80
 wait 800
@@ -401,10 +394,7 @@ wait 800
 :3block
 wait 16
 
-resources_jump 800 100 cont3
-goto 3block
-
-:cont3
+resources 13 AtMost Ore 800 3block
 set_attacks 2
 build 1 robotics_support_bay 80
 defensebuild_ga 1 scout
@@ -422,7 +412,7 @@ wait_force 2 dragoon
 wait_force 2 zealot
 attack_add 2 zealot
 attack_add 4 dragoon
-target_expansion
+attack_prepare
 wait 500
 
 attack_do
@@ -490,10 +480,7 @@ attack_clear
 :4block
 wait 16
 
-resources_jump 800 100 cont4
-goto 4block
-
-:cont4
+resources 13 AtMost Ore 800 4block
 set_attacks 2
 train 2 reaver
 train 1 scout
@@ -516,7 +503,7 @@ upgrade 1 scout_sight 70
 upgrade 1 57 70
 upgrade 1 robotics_speed 70
 max_workers 255
-:block13
+:ally_loop
 set_attacks 6
 train 2 zealot
 train 5 dragoon
@@ -598,7 +585,7 @@ wait 500
 
 attack_do
 attack_clear
-goto block13
+goto ally_loop
 
 :support_check
 if_owned robotics_support_bay def_rea
@@ -630,13 +617,10 @@ wait 500
 
 attack_do
 attack_clear
-:2blockb
+:2block_c
 wait 16
 
-resources_jump 600 200 cont2b
-goto 2blockb
-
-:cont2b
+resources 13 AtMost Ore 600 2block_c
 build 2 forge 80
 build 2 stargate 80
 defensebuild_ag 1 dragoon
@@ -645,13 +629,10 @@ wait 800
 
 upgrade 2 p_air_weapon 70
 upgrade 1 scout_sight 70
-:3blockb
+:3block_c
 wait 16
 
-resources_jump 800 100 cont3b
-goto 3blockb
-
-:cont3b
+resources 13 AtMost Ore 700 3block_c
 set_attacks 2
 expand 2 small_outpost
 build 1 robotics_support_bay 80
@@ -670,7 +651,7 @@ wait_force 2 zealot
 attack_add 2 zealot
 attack_add 4 dragoon
 attack_add 2 scout
-target_expansion
+attack_prepare
 wait 500
 
 attack_do
@@ -741,13 +722,10 @@ wait 500
 
 attack_do
 attack_clear
-:4blockb
+:4block_c
 wait 16
 
-resources_jump 800 100 cont4b
-goto 4blockb
-
-:cont4b
+resources 13 AtMost Ore 800 4block_c
 set_attacks 2
 train 2 reaver
 train 1 scout
@@ -769,7 +747,7 @@ upgrade 2 p_plating 70
 upgrade 3 p_plasma_shield 70
 upgrade 1 57 70
 max_workers 255
-:block13b
+:carrier_loop
 set_attacks 6
 train 1 carrier
 train 2 zealot
@@ -861,7 +839,7 @@ wait 500
 
 attack_do
 attack_clear
-goto block13b
+goto carrier_loop
 
 :small_outpost
 start_town
