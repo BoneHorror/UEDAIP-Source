@@ -608,8 +608,9 @@ goto nydus_repeat_1
 deaths 13 Add 1 hoverlord nydus_cleanup
 wait_rand 15 300
 
-issue_order 47 5 zergling Loc.5 Loc.49 nydus_canal Own
-issue_order 47 3 hydralisk Loc.5 Loc.49 nydus_canal Own
+print feed_n1
+issue_order 47 5 zergling Loc.70 Loc.49 nydus_canal Own
+issue_order 47 3 hydralisk Loc.70 Loc.49 nydus_canal Own
 bring_jump 4 Exactly 0 nydus_canal Loc.49 nydus_return
 deaths 13 AtMost 5 hoverlord nr_1_feed
 :nydus_return
@@ -620,8 +621,9 @@ return
 deaths 13 Add 1 hoverlord nydus_cleanup
 wait_rand 15 300
 
-issue_order 47 5 zergling Loc.5 Loc.40 nydus_canal Own
-issue_order 47 3 hydralisk Loc.5 Loc.40 nydus_canal Own
+print feed_n2
+issue_order 47 5 zergling Loc.69 Loc.40 nydus_canal Own
+issue_order 47 3 hydralisk Loc.69 Loc.40 nydus_canal Own
 bring_jump 4 Exactly 0 nydus_canal Loc.40 nydus_return
 deaths 13 AtMost 5 hoverlord nr_2_feed
 goto nydus_return
@@ -630,8 +632,9 @@ goto nydus_return
 deaths 13 Add 1 hoverlord nydus_cleanup
 wait_rand 15 300
 
-issue_order 47 5 zergling Loc.45 Loc.36 nydus_canal Own
-issue_order 47 3 hydralisk Loc.45 Loc.36 nydus_canal Own
+print feed_n3
+issue_order 47 5 zergling Loc.34 Loc.36 nydus_canal Own
+issue_order 47 3 hydralisk Loc.34 Loc.36 nydus_canal Own
 bring_jump 4 Exactly 0 nydus_canal Loc.36 nydus_return
 deaths 13 AtMost 5 hoverlord nr_3_feed
 goto nydus_return
@@ -640,9 +643,10 @@ goto nydus_return
 deaths 13 Add 1 hoverlord nydus_cleanup
 wait_rand 15 300
 
-issue_order 47 5 zergling Loc.45 Loc.51 nydus_canal Own
-issue_order 47 3 hydralisk Loc.45 Loc.51 nydus_canal Own
-bring_jump 4 Exactly 0 nydus_canal Loc.51 nydus_return
+print feed_n4
+issue_order 47 5 zergling Loc.33 Loc.50 nydus_canal Own
+issue_order 47 3 hydralisk Loc.33 Loc.50 nydus_canal Own
+bring_jump 4 Exactly 0 nydus_canal Loc.50 nydus_return
 deaths 13 AtMost 5 hoverlord nr_4_feed
 goto nydus_return
 
