@@ -19,43 +19,68 @@ build 1 drone 110
 build 2 hatchery 80
 build 18 drone 80
 build 1 spawning_pool 80
-build 1 hydralisk_den 80
+build 2 hydralisk_den 80
 build 1 evolution_chamber 80
 build 1 lair 80
 build 1 queen_nest 80
 build 1 hive 80
 build 1 spire 80
 build 2 nydus_canal 80
-build 1 greater_spire 80
 max_force 606
+defensebuild_gg 1 hydralisk
+defensebuild_gg 1 lurker
+defenseuse_gg 1 lurker
 defensebuild_gg 2 zergling
 defenseuse_gg 2 zergling
 defensebuild_gg 1 hydralisk
 defenseuse_gg 1 hydralisk
-defensebuild_ag 1 hydralisk
-defenseuse_ag 1 hydralisk
-defenseuse_ag 1 hhydralisk
-defenseuse_gg 1 hhydralisk
+defensebuild_gg 1 hydralisk
+defensebuild_gg 1 lurker
+defenseuse_gg 1 lurker
+defensebuild_ag 2 hydralisk
+defenseuse_ag 2 hydralisk
+defensebuild_ag 1 scourge
+defenseuse_ag 1 scourge
 defensebuild_ga 1 mutalisk
 defenseuse_ga 1 mutalisk
 defensebuild_aa 1 mutalisk
 defenseuse_aa 1 mutalisk
 defensebuild_aa 1 scourge
 defenseuse_aa 1 scourge
-define_max 30 drone
-define_max 18 hydralisk
+define_max 45 drone
+define_max 21 hydralisk
 define_max 20 zergling
 define_max 7 mutalisk
 define_max 4 scourge
-define_max 4 lurker
+define_max 7 lurker
 define_max 2 queen
-define_max 1 defiler
-define_max 3 guardian
+define_max 2 defiler
+define_max 255 guardian
 define_max 255 devourer
-define_max 2 ultralisk
-define_max 6 hhydralisk
+define_max 4 ultralisk
+define_max 1 hdefiler
+idle_orders 11 16 2 lurker 198 drone|scv|probe 100 Count(AtLeast 2 40 14)|Self(Order(158))
+idle_orders 11 14 1 lurker 224 Any 20 WithoutUnitFlags(Air)|Self(Order(158))
+idle_orders 11 15 1 lurker 224 Any 50 WithoutUnitFlags(Air)|UnitFlags(Detector)|Self(Order(158))
+idle_orders 11 13 1 lurker 224 Any 60 InCombat|WithoutUnitFlags(Air)|Self(Order(158))
+idle_orders 11 12 1 lurker 224 Any 100 InCombat|WithoutUnitFlags(Air)|UnitFlags(Detector)|Self(Order(158))
+idle_orders 11 16 2 lurker 198 drone|scv|probe 100 Count(AtLeast 2 40 14)|Self(Order(157))
+idle_orders 11 14 1 lurker 224 Any 20 WithoutUnitFlags(Air)|Self(Order(157))
+idle_orders 11 15 1 lurker 224 Any 50 WithoutUnitFlags(Air)|UnitFlags(Detector)|Self(Order(157))
+idle_orders 11 13 1 lurker 224 Any 60 InCombat|WithoutUnitFlags(Air)|Self(Order(157))
+idle_orders 11 12 1 lurker 224 Any 100 InCombat|WithoutUnitFlags(Air)|UnitFlags(Detector)|Self(Order(157))
+idle_orders 10 32 1 hydralisk 210 group_men 80 Health(LessThan 8)
+idle_orders 10 32 1 hydralisk 210 panzer|phantom|ghost|death_knight|hnorad|battlecruiser|skywing|science_vessel|valhalla|siege_tank|marine|dragoon|hydralisk|goliath|revenant|scout|corsair|mutalisk|wraith|scourge 110 Health(LessThan 10)
+idle_orders 10 32 1 hydralisk 210 bunker 90 Health(LessThan 20)
+idle_orders 10 32 3 hydralisk 210 group_men 90 Health(LessThan 30)
+idle_orders 10 32 3 hydralisk 210 panzer|phantom|ghost|death_knight|hnorad|battlecruiser|skywing|science_vessel|valhalla|siege_tank|marine|dragoon|hydralisk|goliath|revenant|scout|corsair|mutalisk|wraith|scourge 130 Health(LessThan 30)
+idle_orders 10 32 3 hydralisk 210 bunker 100 Health(LessThan 20)
+idle_orders 10 32 5 hydralisk 210 panzer|phantom|ghost|death_knight|hnorad|battlecruiser|skywing|science_vessel|valhalla|siege_tank|marine|dragoon|hydralisk|goliath|revenant|scout|corsair|mutalisk|wraith|scourge 135 Health(LessThan 50)
+idle_orders 10 32 5 hydralisk 210 bunker 110 Health(LessThan 20)
+idle_orders 10 32 7 hydralisk 224 panzer|phantom|ghost|death_knight|hnorad|battlecruiser|skywing|science_vessel|valhalla|siege_tank|marine|dragoon|hydralisk|goliath|revenant|scout|corsair|mutalisk|wraith|scourge 150 Health(LessThan 65)
+idle_orders 10 32 1 scourge 224 mutalisk|scout|corsair|devourer|carrier|valhalla|science_vessel 80 Health(LessThan 140)
+idle_orders 10 32 2 scourge 250 guardian|scout|corsair|devourer|carrier|valhalla|science_vessel 80 Health(LessThan 280)
 idle_orders 10 16 5 mutalisk 200 drone|scv|probe 100 0
-idle_orders 11 160 2 lurker 192 drone|scv|probe 100 Count(AtLeast 2 40 14)
 idle_orders 10 16 2 zergling 100 drone|scv|probe 100 0
 tech burrowing 30
 tech lurker_aspect 30
@@ -65,9 +90,9 @@ upgrade 1 z_melee_attack 30
 wait 2850
 
 train 12 zergling
-train 3 hhydralisk
+train 1 lurker
 attack_add 12 zergling
-attack_add 3 hhydralisk
+attack_add 1 lurker
 attack_prepare
 wait 500
 
@@ -80,9 +105,11 @@ upgrade 1 zergling_speed 30
 upgrade 1 hydralisk_speed 30
 wait 1544
 
-train 4 hhydralisk
-attack_add 4 hhydralisk
-attack_add 1 ultralisk
+upgrade_jump 13 Exactly_Call 74 6 e_wait
+train 3 mutalisk
+train 6 hydralisk
+attack_add 6 hydralisk
+attack_add 3 mutalisk
 attack_prepare
 wait 500
 
@@ -92,7 +119,7 @@ build 3 creep_colony 80
 build 3 sunken_colony 80
 upgrade 1 zergling_attack 30
 upgrade 1 z_carapace 30
-upgrade 1 56 30
+upgrade 1 burrowed_regen 30
 wait 2577
 
 expand 2 smallhatch
@@ -105,18 +132,24 @@ wait 500
 
 attack_do
 attack_clear
-defensebuild_gg 1 lurker
-defenseuse_gg 1 lurker
+upgrade_jump 13 Exactly_Call 74 6 e_wait
+upgrade 1 lurker_speed 30
+build 1 ultralisk_cavern 80
+build 1 defiler_mound 80
+defensebuild_gg 1 ultralisk
+defenseuse_gg 1 ultralisk
+defensebuild_ag 1 defiler
+defenseuse_ag 1 defiler
 upgrade 1 z_flyer_carapace 30
 place_guard queen 2
 upgrade 1 hydralisk_range 30
 wait 2766
 
-train 3 mutalisk
-train 11 hydralisk
-train 3 guardian
-attack_add 11 hydralisk
-attack_add 3 guardian
+train 3 hydralisk
+train 2 ultralisk
+train 3 lurker
+attack_add 3 lurker
+attack_add 2 ultralisk
 attack_prepare
 wait 500
 
@@ -126,15 +159,16 @@ expand 2 smallhatch
 upgrade 2 z_carapace 30
 wait 988
 
-train 6 hhydralisk
 train 10 hydralisk
-attack_add 6 hhydralisk
 attack_add 10 hydralisk
 attack_prepare
 wait 500
 
 attack_do
 attack_clear
+upgrade_jump 13 Exactly_Call 74 6 e_wait
+upgrade 1 voracity 30
+upgrade_jump 13 Exactly_Call 74 7 h_unclean_setup
 wait 842
 
 train 4 hydralisk
@@ -149,15 +183,18 @@ attack_do
 attack_clear
 tech ensnare 30
 upgrade 1 hydra_attack 30
-train 4 hhydralisk
+train 4 hydralisk
+train 4 lurker
 train 14 zergling
-attack_add 4 hhydralisk
 attack_add 14 zergling
+attack_add 4 lurker
+upgrade_jump 13 Exactly_Call 74 7 h_unclean
 attack_prepare
 wait 500
 
 attack_do
 attack_clear
+upgrade 1 ultralisk_armor 30
 upgrade 2 z_missile_attack 30
 upgrade 1 queen_mana 30
 upgrade 1 z_flyer_attack 30
@@ -175,31 +212,39 @@ wait 500
 
 attack_do
 attack_clear
+upgrade 1 ultralisk_speed 30
 upgrade 3 z_missile_attack 30
 upgrade 3 z_carapace 30
+upgrade_jump 13 Exactly_Call 74 6 e_wait
 :flood
 expand 3 smallhatch
 wait 500
 
 train 4 mutalisk
 train 14 hydralisk
-train 4 guardian
 attack_add 14 hydralisk
-attack_add 4 guardian
+attack_add 4 mutalisk
 attack_prepare
 wait 500
 
 attack_do
 attack_clear
+upgrade_jump 13 Exactly_Call 74 6 e_wait
+wait 1050
+
+train 6 hydralisk
+train 6 lurker
 train 20 zergling
-train 6 hhydralisk
 attack_add 20 zergling
-attack_add 6 hhydralisk
+attack_add 6 lurker
+upgrade_jump 13 Exactly_Call 74 7 h_unclean
 attack_prepare
 wait 500
 
 attack_do
 attack_clear
+wait 1335
+
 train 14 hydralisk
 train 2 ultralisk
 train 4 lurker
@@ -213,7 +258,40 @@ wait 500
 
 attack_do
 attack_clear
+upgrade_jump 13 Exactly_Call 74 6 e_wait
+attack_add 4 ultralisk
 goto flood
+
+:h_unclean
+attack_add 1 hdefiler
+return
+
+:h_unclean_setup
+define_max 1 hdefiler
+place_guard hdefiler 0
+defensebuild_gg 1 hdefiler
+defenseuse_gg 1 hdefiler
+idle_orders Consume 16 1 hdefiler 512 zergling 70 NotEnemies|Own|Health(LessThanPercent 80)|Self(Energy(LessThanPercent 50))
+idle_orders Consume 16 1 hdefiler 512 broodling 70 NotEnemies|Own|Health(LessThanPercent 100)|Self(Energy(LessThanPercent 50))
+idle_orders 119 64 1 hdefiler 512 zergling 30 own|allied|notenemies|incombat|Count(AtLeast 3 100 14)
+idle_orders 119 64 1 hdefiler 512 ultralisk|infested_terran 50 own|allied|notenemies|incombat|Count(AtLeast 2 100 14)
+idle_orders 119 64 1 hdefiler 512 ultralisk 30 own|notenemies|incombat
+idle_orders 119 64 1 hdefiler 512 hultralisk 70 own|notenemies|incombat
+idle_orders 119 64 1 hdefiler 512 zergling 10 own|notenemies|incombat
+idle_orders 119 64 1 hdefiler 512 lurker 40 own|notenemies|incombat
+idle_orders 119 64 1 hdefiler 512 lurker 90 own|notenemies|incombat|Count(AtLeast 2 100 14)
+idle_orders 119 64 1 hdefiler 512 hydralisk 55 own|notenemies|incombat|count(AtLeast 3 60 13)
+idle_orders 144 64 1 hdefiler 512 group_men 55 incombat|count(AtLeast 3 120 14) 
+idle_orders 144 64 1 hdefiler 512 high_templar|scout|corsair|wraith|science_vessel|siege_tank|goliath 80 incombat|count(AtLeast 3 120 14)
+idle_orders 144 64 1 hdefiler 512 arbiter|reaver|battlecruiser|carrier 115 incombat|count(AtLeast 2 120 14)
+idle_orders 144 64 1 hdefiler 512 arbiter|battlecruiser|carrier 80 incombat
+idle_orders 144 64 1 hdefiler 512 ghost|vulture|dropship|shuttle 55 incombat|count(AtLeast 4 120 14)
+return
+
+:e_wait
+wait 2050
+
+return
 
 :smallhatch
 start_town
