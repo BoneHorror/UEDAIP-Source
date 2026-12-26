@@ -592,19 +592,11 @@ goto out_loop
 wait 5250
 
 :nydus_repeat_1
+deaths 13 Set 0 hoverlord nydus_cleanup
 train 64 zergling
 train 36 hydralisk
 call nr_1_feed
 bring_jump 4 Exactly 0 nydus_canal Loc.49 nydus_sleep
-attack_add 40 zergling
-attack_add 20 hydralisk
-attack_rand 2 4 mutalisk
-attack_to Loc.37 Loc.13
-wait 250
-
-attack_timeout 120
-attack_do
-attack_clear
 wait 1550
 
 random_jump 64 nydus_repeat_4
@@ -613,56 +605,53 @@ random_jump 128 nydus_repeat_3
 goto nydus_repeat_1
 
 :nr_1_feed
-wait_rand 15 30
+deaths 13 Add 1 hoverlord nydus_cleanup
+wait_rand 15 300
 
 issue_order 47 5 zergling Loc.5 Loc.49 nydus_canal Own
 issue_order 47 3 hydralisk Loc.5 Loc.49 nydus_canal Own
 bring_jump 4 Exactly 0 nydus_canal Loc.49 nydus_return
-bring_jump 4 AtMost 9 group_men Loc.49 nr_1_feed
+deaths 13 AtMost 5 hoverlord nr_1_feed
 :nydus_return
+deaths 13 Set 0 hoverlord nr_1_feed
 return
 
 :nr_2_feed
-wait_rand 15 30
+deaths 13 Add 1 hoverlord nydus_cleanup
+wait_rand 15 300
 
 issue_order 47 5 zergling Loc.5 Loc.40 nydus_canal Own
 issue_order 47 3 hydralisk Loc.5 Loc.40 nydus_canal Own
 bring_jump 4 Exactly 0 nydus_canal Loc.40 nydus_return
-bring_jump 4 AtMost 9 group_men Loc.40 nr_2_feed
+deaths 13 AtMost 5 hoverlord nr_2_feed
 goto nydus_return
 
 :nr_3_feed
-wait_rand 15 30
+deaths 13 Add 1 hoverlord nydus_cleanup
+wait_rand 15 300
 
 issue_order 47 5 zergling Loc.45 Loc.36 nydus_canal Own
 issue_order 47 3 hydralisk Loc.45 Loc.36 nydus_canal Own
 bring_jump 4 Exactly 0 nydus_canal Loc.36 nydus_return
-bring_jump 4 AtMost 9 group_men Loc.36 nr_3_feed
+deaths 13 AtMost 5 hoverlord nr_3_feed
 goto nydus_return
 
 :nr_4_feed
-wait_rand 15 30
+deaths 13 Add 1 hoverlord nydus_cleanup
+wait_rand 15 300
 
 issue_order 47 5 zergling Loc.45 Loc.51 nydus_canal Own
 issue_order 47 3 hydralisk Loc.45 Loc.51 nydus_canal Own
 bring_jump 4 Exactly 0 nydus_canal Loc.51 nydus_return
-bring_jump 4 AtMost 9 group_men Loc.51 nr_4_feed
+deaths 13 AtMost 5 hoverlord nr_4_feed
 goto nydus_return
 
 :nydus_repeat_2
+deaths 13 Set 0 hoverlord nydus_cleanup
 train 64 zergling
 train 36 hydralisk
 call nr_2_feed
 bring_jump 4 Exactly 0 nydus_canal Loc.40 nydus_sleep
-attack_add 40 zergling
-attack_add 22 hydralisk
-attack_rand 1 2 ultralisk
-attack_to Loc.51 Loc.13
-wait 250
-
-attack_timeout 120
-attack_do
-attack_clear
 wait 1550
 
 random_jump 64 nydus_repeat_4
@@ -671,20 +660,11 @@ random_jump 128 nydus_repeat_3
 goto nydus_repeat_2
 
 :nydus_repeat_3
+deaths 13 Set 0 hoverlord nydus_cleanup
 train 34 zergling
 train 16 hydralisk
 call nr_3_feed
 bring_jump 4 Exactly 0 nydus_canal Loc.36 nydus_sleep
-attack_add 20 zergling
-attack_add 14 hydralisk
-attack_rand 0 1 ultralisk
-attack_rand 1 2 mutalisk
-attack_to Loc.53 Loc.32
-wait 250
-
-attack_timeout 120
-attack_do
-attack_clear
 wait 2450
 
 random_jump 64 nydus_repeat_4
@@ -693,19 +673,11 @@ random_jump 128 nydus_repeat_1
 goto nydus_repeat_3
 
 :nydus_repeat_4
+deaths 13 Set 0 hoverlord nydus_cleanup
 train 64 zergling
 train 36 hydralisk
 call nr_4_feed
 bring_jump 4 Exactly 0 nydus_canal Loc.51 nydus_sleep
-attack_add 40 zergling
-attack_add 20 hydralisk
-attack_add 4 scourge
-attack_to Loc.52 Loc.9
-wait 250
-
-attack_timeout 120
-attack_do
-attack_clear
 wait 1550
 
 random_jump 64 nydus_repeat_3
