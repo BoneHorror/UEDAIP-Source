@@ -370,12 +370,7 @@ stop
 :targeting_killable
 deaths 13 Exactly 1 218 script_killed 
 #if 1 data disc(218) death was set, this script was "killed" and we just need to idle
-eval_harass develop_attack
-return
-
-:develop_attack
-wait 160
-
+attack_prepare
 return
 
 :script_killed
