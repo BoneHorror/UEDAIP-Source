@@ -593,8 +593,8 @@ wait 5250
 
 :nydus_repeat_1
 deaths 13 Set 0 hoverlord nydus_cleanup
-train 64 zergling
-train 36 hydralisk
+train 20 zergling
+train 16 hydralisk
 call nr_1_feed
 bring_jump 4 Exactly 0 nydus_canal Loc.49 nydus_sleep
 wait 1550
@@ -606,9 +606,9 @@ goto nydus_repeat_1
 
 :nr_1_feed
 deaths 13 Add 1 hoverlord nydus_cleanup
-wait_rand 15 300
+wait_rand 45 300
 
-print feed_n1
+#print feed_n1
 issue_order 47 5 zergling Loc.70 Loc.49 nydus_canal Own
 issue_order 47 3 hydralisk Loc.70 Loc.49 nydus_canal Own
 bring_jump 4 Exactly 0 nydus_canal Loc.49 nydus_return
@@ -619,9 +619,9 @@ return
 
 :nr_2_feed
 deaths 13 Add 1 hoverlord nydus_cleanup
-wait_rand 15 300
+wait_rand 45 300
 
-print feed_n2
+#print feed_n2
 issue_order 47 5 zergling Loc.69 Loc.40 nydus_canal Own
 issue_order 47 3 hydralisk Loc.69 Loc.40 nydus_canal Own
 bring_jump 4 Exactly 0 nydus_canal Loc.40 nydus_return
@@ -630,9 +630,9 @@ goto nydus_return
 
 :nr_3_feed
 deaths 13 Add 1 hoverlord nydus_cleanup
-wait_rand 15 300
+wait_rand 45 300
 
-print feed_n3
+#print feed_n3
 issue_order 47 5 zergling Loc.34 Loc.36 nydus_canal Own
 issue_order 47 3 hydralisk Loc.34 Loc.36 nydus_canal Own
 bring_jump 4 Exactly 0 nydus_canal Loc.36 nydus_return
@@ -641,9 +641,9 @@ goto nydus_return
 
 :nr_4_feed
 deaths 13 Add 1 hoverlord nydus_cleanup
-wait_rand 15 300
+wait_rand 45 300
 
-print feed_n4
+#print feed_n4
 issue_order 47 5 zergling Loc.33 Loc.50 nydus_canal Own
 issue_order 47 3 hydralisk Loc.33 Loc.50 nydus_canal Own
 bring_jump 4 Exactly 0 nydus_canal Loc.50 nydus_return
@@ -652,8 +652,8 @@ goto nydus_return
 
 :nydus_repeat_2
 deaths 13 Set 0 hoverlord nydus_cleanup
-train 64 zergling
-train 36 hydralisk
+train 10 zergling
+train 24 hydralisk
 call nr_2_feed
 bring_jump 4 Exactly 0 nydus_canal Loc.40 nydus_sleep
 wait 1550
@@ -678,8 +678,8 @@ goto nydus_repeat_3
 
 :nydus_repeat_4
 deaths 13 Set 0 hoverlord nydus_cleanup
-train 64 zergling
-train 36 hydralisk
+train 16 zergling
+train 22 hydralisk
 call nr_4_feed
 bring_jump 4 Exactly 0 nydus_canal Loc.51 nydus_sleep
 wait 1550
