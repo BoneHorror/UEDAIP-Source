@@ -477,6 +477,7 @@ wait 500
 
 attack_do
 attack_clear
+build 1 templar_archives 80
 :4block
 wait 16
 
@@ -500,7 +501,7 @@ attack_clear
 upgrade 2 p_plating 70
 upgrade 3 p_plasma_shield 70
 upgrade 1 scout_sight 70
-upgrade 1 57 70
+upgrade 1 one_with_khala 70
 upgrade 1 robotics_speed 70
 max_workers 255
 :ally_loop
@@ -722,6 +723,7 @@ wait 500
 
 attack_do
 attack_clear
+build 1 templar_archives 80
 :4block_c
 wait 16
 
@@ -745,7 +747,8 @@ attack_clear
 upgrade 1 reaver_capacity 70
 upgrade 2 p_plating 70
 upgrade 3 p_plasma_shield 70
-upgrade 1 57 70
+upgrade 1 one_with_khala 70
+upgrade 1 robotics_speed 70
 max_workers 255
 :carrier_loop
 set_attacks 6
