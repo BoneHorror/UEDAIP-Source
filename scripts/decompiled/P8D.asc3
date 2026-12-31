@@ -69,7 +69,7 @@ upgrade 1 overlord_capacity 30
 upgrade 1 overlord_speed 30
 deaths 1 Exactly 1 guardian lev_average
 deaths 1 Exactly 0 guardian lev_weak
-define_max 24 drone
+define_max 30 drone
 define_max 15 hydralisk
 define_max 24 zergling
 define_max 22 mutalisk
@@ -82,7 +82,6 @@ define_max 255 infested_terran
 define_max 5 devourer
 define_max 255 ultralisk
 max_force 866
-farms_timing
 wait 2125
 
 defensebuild_gg 1 zergling
@@ -359,7 +358,6 @@ define_max 255 infested_terran
 define_max 5 devourer
 define_max 255 ultralisk
 max_force 644
-farms_timing
 wait 2125
 
 defensebuild_gg 1 zergling
@@ -645,7 +643,6 @@ define_max 255 infested_terran
 define_max 2 devourer
 define_max 255 ultralisk
 max_force 433
-farms_timing
 wait 2125
 
 defensebuild_gg 1 zergling

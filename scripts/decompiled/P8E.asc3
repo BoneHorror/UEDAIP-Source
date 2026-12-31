@@ -152,8 +152,15 @@ upgrade 1 z_missile_attack 30
 upgrade 1 z_flyer_attack 30
 tech lurker_aspect 30
 tech burrowing 30
-wait 15410
+wait 5410
 
+upgrade_jump 13 Exactly_Call 74 7 hard_setup
+wait 5000
+
+upgrade_jump 13 Exactly 74 7 hard_skip
+wait 5000
+
+:hard_skip
 create_script nydus1 255 Loc.37 255 255
 train 7 mutalisk
 attack_add 4 mutalisk
@@ -171,6 +178,7 @@ wait 1825
 
 train 12 mutalisk
 attack_add 4 mutalisk
+upgrade_jump 13 Exactly_Call 74 7 hard_hhydra
 call targeting_killable
 wait 500
 
@@ -195,6 +203,7 @@ wait 3065
 
 train 11 mutalisk
 attack_add 8 mutalisk
+upgrade_jump 13 Exactly_Call 74 7 hard_hhydra
 call targeting_killable
 wait 500
 
@@ -276,6 +285,7 @@ wait 776
 
 train 9 mutalisk
 attack_add 6 mutalisk
+upgrade_jump 13 Exactly_Call 74 7 hard_hhydra
 call targeting_killable
 wait 500
 
@@ -312,6 +322,7 @@ wait 350
 attack_add 18 zergling
 attack_add 10 hydralisk
 attack_add 9 mutalisk
+upgrade_jump 13 Exactly_Call 74 7 hard_hhydra
 call targeting_killable
 wait 500
 
@@ -338,6 +349,7 @@ attack_add 12 zergling
 attack_add 6 hydralisk
 attack_add 3 ultralisk
 attack_add 6 mutalisk
+upgrade_jump 13 Exactly_Call 74 7 hard_hhydra
 call targeting_killable
 wait 500
 
@@ -366,6 +378,18 @@ wait 1880
 train 4 ultralisk
 wait_train 4 ultralisk
 stop
+
+:hard_setup
+defensebuild_gg 2 hhydralisk
+defenseuse_gg 1 hhydralisk
+defensebuild_ag 1 hhydralisk
+defenseuse_ag 1 hhydralisk
+return
+
+:hard_hhydra
+train 4 hhydralisk
+attack_add 4 hhydralisk
+return
 
 :targeting_killable
 deaths 13 Exactly 1 218 script_killed 
