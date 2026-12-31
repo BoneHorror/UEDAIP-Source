@@ -917,9 +917,11 @@ attack_clear
 goto mechloop
 
 :attTrg
-random_jump 165 want_expo
+random_jump 32 want_expo
+upgrade_jump 4 Exactly 74 7 return_to_targeting 
+random_jump 85 want_expo
 :return_to_targeting
-random_jump 128 normal
+random_jump 85 normal
 random_jump 128 sneaky
 attack_to Loc.91 Loc.92
 return
