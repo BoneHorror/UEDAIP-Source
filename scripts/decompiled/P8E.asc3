@@ -380,10 +380,16 @@ wait_train 4 ultralisk
 stop
 
 :hard_setup
+define_max 7 hhydralisk
+place_guard hhydralisk 1
+place_guard hhydralisk 0
+place_guard hhydralisk 2
 defensebuild_gg 2 hhydralisk
 defenseuse_gg 1 hhydralisk
 defensebuild_ag 1 hhydralisk
 defenseuse_ag 1 hhydralisk
+#set hk regen
+upgrade_jump 13 Set 48 1 ultra_makesure
 return
 
 :hard_hhydra
